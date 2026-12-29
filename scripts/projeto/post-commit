@@ -1,0 +1,17 @@
+#!/bin/sh
+# loop-harness: records each commit in the vault. It never makes a commit fail.
+{
+  vault=$(git config --get loop.vaultPath) || exit 0
+  [ -d "$vault" ] || exit 0
+  branch=$(git rev-parse --abbrev-ref HEAD)
+  case "$branch" in loop/*) exit 0 ;; esac
+  month=$(date +%Y-%m)
+  file="$vault/Commits/$month.md"
+  mkdir -p "$vault/Commits"
+  [ -f "$file" ] || printf -- '---\ntitle: Commits %s\nstatus: ativo\n---\n\n| Data | Commit | Branch | Assunto | Arquivos |\n|---|---|---|---|---|\n' "$month" > "$file"
+  hash=$(git rev-parse --short HEAD)
+  subject=$(git log -1 --pretty=%s | tr '|' '/')
+  count=$(git show --pretty=format: --name-only HEAD | grep -c .)
+  printf '| %s | `%s` | %s | %s | %s |\n' "$(date '+%Y-%m-%d %H:%M')" "$hash" "$branch" "$subject" "$count" >> "$file"
+} >/dev/null 2>&1
+exit 0

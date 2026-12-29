@@ -1,0 +1,47 @@
+{
+  "versao_perfil": 1,
+  "projeto": {
+    "nome": "PREENCHER",
+    "objetivo": "PREENCHER",
+    "prefixo": "PREENCHER",
+    "idioma": "pt-BR",
+    "idioma_codigo": "en"
+  },
+  "git": {
+    "base": "PREENCHER",
+    "remoto": "",
+    "branches_protegidas": [],
+    "padrao_branch": "tipo/descricao-curta",
+    "padrao_commit": "tipo: descricao curta",
+    "rodape_commit": ""
+  },
+  "tarefas": { "ferramenta": "nenhuma", "referencia": "" },
+  "app": { "url_local": "", "como_ligar": "", "larguras": ["1366", "390"], "reinicio_exigido_por": [] },
+  "comandos": {
+    "preparar": "",
+    "sintaxe": "",
+    "lint": "",
+    "build": "",
+    "teste_seletivo": "",
+    "teste_completo": ""
+  },
+  "codigo": { "pastas_tela": [], "extensoes_logica": [], "pastas_teste": [] },
+  "design_system": { "existe": false, "descricao": "", "arquivos": [] },
+  "risco": { "completa": [], "seguranca": [] },
+  "regras_inviolaveis": [],
+  "ambientes_proibidos": [],
+  "arquivos_proibidos": [".env", ".env.*", "*.pem", "*.pfx", "*.key"],
+  "loop": {
+    "grupos": 1,
+    "vault": ".vault",
+    "versionar_vault": false,
+    "versionar_loop": false,
+    "worktrees": ""
+  },
+  "modelos": {
+    "forte": { "provider": "PREENCHER", "model": "PREENCHER" },
+    "padrao": { "provider": "PREENCHER", "model": "PREENCHER" },
+    "reservas": [],
+    "esforco": {}
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "versao_perfil": 1,
+  "projeto": {
+    "nome": "Loja Exemplo",
+    "objetivo": "Loja virtual ficticia, usada so para mostrar um perfil preenchido.",
+    "prefixo": "LOJA",
+    "idioma": "pt-BR",
+    "idioma_codigo": "en"
+  },
+  "git": {
+    "base": "origin/main",
+    "remoto": "origin",
+    "branches_protegidas": ["main", "release/*"],
+    "padrao_branch": "feat/descricao-curta",
+    "padrao_commit": "feat: descricao curta",
+    "rodape_commit": ""
+  },
+  "tarefas": { "ferramenta": "github", "referencia": "issues do repositorio" },
+  "app": { "url_local": "http://localhost:3000", "como_ligar": "npm run dev", "larguras": ["1366", "390"], "reinicio_exigido_por": ["server/**"] },
+  "comandos": {
+    "preparar": "npm ci",
+    "sintaxe": "npx --no-install tsc --noEmit",
+    "lint": "npm run lint",
+    "build": "npm run build",
+    "teste_seletivo": "npx --no-install vitest run {filtro}",
+    "teste_completo": "npm test"
+  },
+  "codigo": { "pastas_tela": ["src/components/**", "src/pages/**"], "extensoes_logica": [".ts"], "pastas_teste": ["tests/**"] },
+  "design_system": { "existe": true, "descricao": "componentes proprios sobre Tailwind", "arquivos": ["src/components/ui/", "tailwind.config.ts"] },
+  "risco": {
+    "completa": [
+      { "padrao": "src/pricing/**", "motivo": "calculo de preco" },
+      { "padrao": "**/migrations/**", "motivo": "banco de dados" }
+    ],
+    "seguranca": [{ "padrao": "src/auth/**", "motivo": "autenticacao" }]
+  },
+  "regras_inviolaveis": ["Pedido pago nunca muda de valor"],
+  "ambientes_proibidos": ["producao", "homologacao"],
+  "arquivos_proibidos": [".env", ".env.*", "*.pem"],
+  "loop": { "grupos": 1, "vault": ".vault", "versionar_vault": false, "versionar_loop": false, "worktrees": "" },
+  "modelos": {
+    "forte": { "provider": "claude", "model": "ID-DO-MODELO-FORTE" },
+    "padrao": { "provider": "claude", "model": "ID-DO-MODELO-PADRAO" },
+    "reservas": [],
+    "esforco": {}
+  }
+}
